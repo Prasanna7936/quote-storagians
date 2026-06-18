@@ -14,12 +14,6 @@ export const StepOne = ({ formData, updateFormData }: StepOneProps) => {
       label: 'Household Storage',
       description: 'Furniture, appliances, and personal belongings',
       icon: Home
-    },
-    {
-      value: 'document',
-      label: 'Document Storage',
-      description: 'Files, records, and important documents',
-      icon: FileText
     }
   ];
 
