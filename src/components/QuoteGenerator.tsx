@@ -18,7 +18,6 @@ import { DocumentStepFour } from './quote-steps/DocumentStepFour';
 import { DocumentStepFive } from './quote-steps/DocumentStepFive';
 import { QuoteResults } from './QuoteResults';
 import { useToast } from '@/hooks/use-toast';
-import { supabase } from '@/integrations/supabase/client';
 import { calculateQuote } from '@/utils/quoteCalculator';
 import { GoogleMapsSetup } from './GoogleMapsSetup';
 
@@ -144,39 +143,20 @@ export const QuoteGenerator = () => {
       const calculatedQuote = calculateQuote(formData);
       setQuote(calculatedQuote);
 
-      // Send quote emails to both company and customer
-      const { error } = await supabase.functions.invoke('send-quote-email', {
-        body: {
-          formData,
-          quote: calculatedQuote,
-          type: 'new_quote'
-        }
+      // Email notification disabled — quote is shown directly to the user
+      toast({
+        title: "Quote generated!",
+        description: "Your quote is ready below.",
+        variant: "default",
       });
-
-      if (error) {
-        console.error('Error sending quote email:', error);
-        toast({
-          title: "Quote generated!",
-          description: "Your quote is ready. Note: Email notification failed to send.",
-          variant: "default",
-        });
-      } else {
-        toast({
-          title: "Quote generated!",
-          description: "Your quote is ready and email notifications have been sent.",
-          variant: "default",
-        });
-      }
 
     } catch (error) {
       console.error('Error generating quote:', error);
       const calculatedQuote = calculateQuote(formData);
       setQuote(calculatedQuote);
-      
       toast({
         title: "Quote generated!",
-        description: "Your quote is ready. Note: Email notification failed to send.",
-        variant: "default",
+        description: "Your quote is ready below.",
       });
     }
   };

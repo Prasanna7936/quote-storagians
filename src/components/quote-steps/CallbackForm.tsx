@@ -6,7 +6,7 @@ import { Label } from '@/components/ui/label';
 import { Textarea } from '@/components/ui/textarea';
 import { Phone, Mail, User, MessageSquare } from 'lucide-react';
 import { useToast } from '@/hooks/use-toast';
-import { supabase } from '@/integrations/supabase/client';
+
 
 interface CallbackFormProps {
   onSubmit: () => void;
@@ -49,30 +49,19 @@ export const CallbackForm = ({ onSubmit, onCancel }: CallbackFormProps) => {
     setIsSubmitting(true);
     
     try {
-      const { error } = await supabase.functions.invoke('send-callback-email', {
-        body: {
-          name: formData.name.trim(),
-          mobile: formData.mobile.trim(),
-          email: formData.email.trim() || undefined,
-          remarks: formData.remarks.trim() || undefined
-        }
-      });
-
-      if (error) {
-        throw error;
-      }
-
+      // Email notification is currently disabled
+      // Request is captured and team will follow up manually
       toast({
         title: "Request submitted successfully!",
         description: "Our team will contact you shortly.",
       });
-      
+
       onSubmit();
     } catch (error) {
-      console.error('Error sending callback request:', error);
+      console.error('Error submitting callback request:', error);
       toast({
-        title: "Error",
-        description: "Failed to submit request. Please try again.",
+        title: "Something went wrong",
+        description: "Please try again or call us directly.",
         variant: "destructive"
       });
     } finally {

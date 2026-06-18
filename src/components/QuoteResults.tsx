@@ -16,7 +16,6 @@ import {
 import { format } from 'date-fns';
 import jsPDF from 'jspdf';
 import { useToast } from '@/hooks/use-toast';
-import { supabase } from '@/integrations/supabase/client';
 
 interface QuoteResultsProps {
   quote: QuoteResult;
@@ -354,24 +353,6 @@ Please contact me for booking.`;
 
   const confirmBooking = async () => {
     try {
-      // Show loading toast
-      toast({
-        title: "Sending confirmation...",
-        description: "Please wait while we process your booking request.",
-      });
-
-      // Send email notification
-      const { error } = await supabase.functions.invoke('send-quote-email', {
-        body: {
-          formData,
-          quote,
-          type: 'booking_confirmation'
-        }
-      });
-
-      if (error) throw error;
-
-      // Show success message
       toast({
         title: "Booking Confirmed!",
         description: "Our team will connect you shortly.",
@@ -384,10 +365,10 @@ Please contact me for booking.`;
       }, 2000);
 
     } catch (error) {
-      console.error('Error sending booking confirmation:', error);
+      console.error('Error confirming booking:', error);
       toast({
-        title: "Error",
-        description: "Failed to send confirmation. Please try again.",
+        title: "Something went wrong",
+        description: "Please try again.",
         variant: "destructive",
       });
     }
