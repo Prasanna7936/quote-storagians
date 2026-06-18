@@ -19,7 +19,6 @@ import { calculateQuote } from '@/utils/quoteCalculator';
 import { GoogleMapsSetup } from './GoogleMapsSetup';
 
 const TOTAL_STEPS = 8;
-const DOCUMENT_TOTAL_STEPS = 8;
 
 const initialFormData: QuoteFormData = {
   storageType: 'household',
@@ -49,8 +48,7 @@ export const QuoteGenerator = () => {
     setFormData(prev => ({ ...prev, ...updates }));
   };
 
-  const isDocumentFlow = formData.storageType === 'document';
-  const maxSteps = isDocumentFlow ? DOCUMENT_TOTAL_STEPS : TOTAL_STEPS;
+  const maxSteps = TOTAL_STEPS;
 
   const nextStep = () => {
     // If callback is selected, skip to step 2 (callback form)
@@ -61,19 +59,11 @@ export const QuoteGenerator = () => {
     
     // Validate that at least one item is selected before moving to Shifting Options (step 6)
     if (currentStep === 5) {
-      let hasItems = false;
+      const furnitureTotal = Object.values(formData.furniture).reduce((sum, count) => sum + count, 0);
+      const appliancesTotal = Object.values(formData.appliances).reduce((sum, count) => sum + count, 0);
+      const boxesTotal = Object.values(formData.boxes).reduce((sum, count) => sum + count, 0);
       
-      if (isDocumentFlow) {
-        // For document storage, check if box count is selected
-        hasItems = formData.documentBoxCount !== undefined;
-      } else {
-        // For household storage, check if any furniture, appliances, or boxes are selected
-        const furnitureTotal = Object.values(formData.furniture).reduce((sum, count) => sum + count, 0);
-        const appliancesTotal = Object.values(formData.appliances).reduce((sum, count) => sum + count, 0);
-        const boxesTotal = Object.values(formData.boxes).reduce((sum, count) => sum + count, 0);
-        
-        hasItems = furnitureTotal > 0 || appliancesTotal > 0 || boxesTotal > 0;
-      }
+      const hasItems = furnitureTotal > 0 || appliancesTotal > 0 || boxesTotal > 0;
       
       if (!hasItems) {
         toast({
@@ -186,30 +176,16 @@ export const QuoteGenerator = () => {
   const getStepTitle = (step: number) => {
     const isDropMethod = formData.deliveryMethod === 'third-party';
     
-    if (isDocumentFlow) {
-      switch (step) {
-        case 1: return 'Storage Type';
-        case 2: return 'Duration';
-        case 3: return 'Box Requirement';
-        case 4: return 'Storage Type';
-        case 5: return 'Number of Boxes';
-        case 6: return 'Shifting Options';
-        case 7: return isDropMethod ? 'Drop Details' : 'Pickup Details';
-        case 8: return 'Your Information';
-        default: return 'Step';
-      }
-    } else {
-      switch (step) {
-        case 1: return 'Storage Type';
-        case 2: return 'Duration';
-        case 3: return 'Furniture';
-        case 4: return 'Appliances';
-        case 5: return 'Boxes & Luggage';
-        case 6: return 'Shifting Options';
-        case 7: return isDropMethod ? 'Drop Details' : 'Pickup Details';
-        case 8: return 'Your Information';
-        default: return 'Step';
-      }
+    switch (step) {
+      case 1: return 'Storage Type';
+      case 2: return 'Duration';
+      case 3: return 'Furniture';
+      case 4: return 'Appliances';
+      case 5: return 'Boxes & Luggage';
+      case 6: return 'Shifting Options';
+      case 7: return isDropMethod ? 'Drop Details' : 'Pickup Details';
+      case 8: return 'Your Information';
+      default: return 'Step';
     }
   };
 
@@ -303,72 +279,31 @@ export const QuoteGenerator = () => {
               />
             )}
             {/* Household Flow Steps */}
-            {currentStep === 3 && !isDocumentFlow && (
+            {currentStep === 3 && (
               <StepThree 
                 formData={formData} 
                 updateFormData={updateFormData} 
               />
             )}
-            {currentStep === 4 && !isDocumentFlow && (
+            {currentStep === 4 && (
               <StepFour 
                 formData={formData} 
                 updateFormData={updateFormData} 
               />
             )}
-            {currentStep === 5 && !isDocumentFlow && (
+            {currentStep === 5 && (
               <StepFive 
                 formData={formData} 
                 updateFormData={updateFormData} 
               />
             )}
-            {currentStep === 6 && !isDocumentFlow && (
+            {currentStep === 6 && (
               <StepSix 
                 formData={formData} 
                 updateFormData={updateFormData} 
               />
             )}
-            {currentStep === 7 && !isDocumentFlow && (
-              <>
-      <GoogleMapsSetup />
-                <StepSeven 
-                  formData={formData} 
-                  updateFormData={updateFormData} 
-                />
-              </>
-            )}
-            {currentStep === 8 && !isDocumentFlow && (
-              <StepEight 
-                formData={formData} 
-                updateFormData={updateFormData} 
-              />
-            )}
-
-            {/* Document Flow Steps */}
-            {currentStep === 3 && isDocumentFlow && (
-              <DocumentStepThree 
-                formData={formData} 
-                updateFormData={updateFormData} 
-              />
-            )}
-            {currentStep === 4 && isDocumentFlow && (
-              <DocumentStepFour 
-                formData={formData} 
-                updateFormData={updateFormData} 
-              />
-            )}
-            {currentStep === 5 && isDocumentFlow && (
-              <DocumentStepFive 
-                formData={formData} 
-                updateFormData={updateFormData} 
-              />
-            )}
-            {currentStep === 6 && isDocumentFlow && (
-              <StepSix 
-                formData={formData} 
-                updateFormData={updateFormData} 
-              />
-            )}
-            {currentStep === 7 && isDocumentFlow && (
+            {currentStep === 7 && (
               <>
                 <GoogleMapsSetup />
                 <StepSeven 
@@ -377,7 +312,7 @@ export const QuoteGenerator = () => {
                 />
               </>
             )}
-            {currentStep === 8 && isDocumentFlow && (
+            {currentStep === 8 && (
               <StepEight 
                 formData={formData} 
                 updateFormData={updateFormData} 
