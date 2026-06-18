@@ -1,6 +1,6 @@
 import { QuoteFormData, StorageType } from '@/types/quote';
 import { Card, CardContent } from '@/components/ui/card';
-import { Home, FileText, Phone } from 'lucide-react';
+import { Home, Phone } from 'lucide-react';
 
 interface StepOneProps {
   formData: QuoteFormData;
