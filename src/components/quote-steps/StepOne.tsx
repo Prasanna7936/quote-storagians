@@ -1,6 +1,6 @@
 import { QuoteFormData, StorageType } from '@/types/quote';
 import { Card, CardContent } from '@/components/ui/card';
-import { Home, FileText, Phone } from 'lucide-react';
+import { Home, Phone } from 'lucide-react';
 
 interface StepOneProps {
   formData: QuoteFormData;
@@ -14,12 +14,6 @@ export const StepOne = ({ formData, updateFormData }: StepOneProps) => {
       label: 'Household Storage',
       description: 'Furniture, appliances, and personal belongings',
       icon: Home
-    },
-    {
-      value: 'document',
-      label: 'Document Storage',
-      description: 'Files, records, and important documents',
-      icon: FileText
     }
   ];
 
@@ -35,7 +29,7 @@ export const StepOne = ({ formData, updateFormData }: StepOneProps) => {
 
       {/* Storage Types Section */}
       <div className="space-y-4">
-        <div className="grid gap-4 grid-cols-1 sm:grid-cols-2 max-w-2xl mx-auto">
+        <div className="grid gap-4 grid-cols-1 max-w-sm mx-auto">
           {storageOptions.map((option) => {
             const Icon = option.icon;
             const isSelected = formData.storageType === option.value;
