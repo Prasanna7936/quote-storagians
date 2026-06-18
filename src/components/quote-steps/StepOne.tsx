@@ -29,7 +29,7 @@ export const StepOne = ({ formData, updateFormData }: StepOneProps) => {
 
       {/* Storage Types Section */}
       <div className="space-y-4">
-        <div className="grid gap-4 grid-cols-1 sm:grid-cols-2 max-w-2xl mx-auto">
+        <div className="grid gap-4 grid-cols-1 max-w-sm mx-auto">
           {storageOptions.map((option) => {
             const Icon = option.icon;
             const isSelected = formData.storageType === option.value;
